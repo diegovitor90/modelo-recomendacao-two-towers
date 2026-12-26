@@ -1,172 +1,108 @@
-# Sistema de Recomendação Two-Tower
+# Two-Tower Recommendation Model
 
-Projeto acadêmico de Machine Learning que implementa um modelo de recomendação baseado na arquitetura **Two-Tower** para estimar a probabilidade de interação entre usuários e itens.
+English | [Português](README.pt-BR.md)
 
-O modelo utiliza embeddings e duas redes neurais independentes: uma aprende representações dos usuários e a outra aprende representações dos itens. Em seguida, essas representações são comparadas para estimar a relevância ou probabilidade de interação entre cada usuário e cada item.
+Academic machine learning project that implements a recommendation model based on the **Two-Tower** architecture to estimate how likely a user is to like a book.
 
-## Objetivo
+The model uses embeddings and two independent neural networks: one learns user representations and the other learns item representations. The two representations are then compared to estimate the interaction between each user and each item.
 
-Sistemas de recomendação precisam identificar quais itens podem ser mais relevantes para cada usuário com base em interações, características ou comportamentos disponíveis nos dados.
+> **Scope:** this is a learning prototype trained on a tiny teaching dataset (about a dozen rows). It shows how the architecture works. It does not demonstrate recommendation quality.
 
-Este projeto explora a arquitetura Two-Tower como uma abordagem para aprender representações de usuários e itens, permitindo estimar interações e apoiar recomendações personalizadas.
+## Goal
 
-## Arquitetura do modelo
+Recommendation systems need to identify which items may be most relevant to each user from the interactions, features or behaviour available in the data. This project explores the Two-Tower architecture as a way to learn user and item representations.
 
-O modelo é composto por duas redes neurais:
-
-- **Torre de Usuário:** aprende uma representação vetorial de cada usuário por meio de embeddings e camadas de rede neural.
-- **Torre de Item:** aprende uma representação vetorial de cada item por meio de embeddings e camadas de rede neural.
-- **Camada de comparação:** combina ou compara as representações de usuário e item para estimar a probabilidade de interação.
+## Model architecture
 
 ```text
-Características do usuário → Torre de Usuário ─┐
-                                               ├→ Escore de similaridade/interação → Predição
-Características do item    → Torre de Item    ─┘
+User ID, age, state                    → User Tower ─┐
+                                                     ├→ Dot product → Sigmoid → Probability of "Liked"
+Book ID, title, genre, pages, price    → Item Tower ─┘
 ```
 
-## Tecnologias utilizadas
+- **User Tower:** embeddings for ID and state plus normalised age, then dense layers of 32 and 16 units.
+- **Item Tower:** embeddings for ID, title and genre plus normalised pages and price, then dense layers of 32 and 16 units.
+- **Comparison:** dot product of the two 16-dimensional vectors, followed by a sigmoid output.
+- **Training:** Adam, binary cross-entropy, 50 epochs, batch size 4, 80/20 split.
+
+## Technologies
 
 - Python
-- Jupyter Notebook
-- Pandas
-- NumPy
-- TensorFlow
-- Keras
-- Embeddings
-- Redes neurais
-- Sistemas de recomendação
-- Git e GitHub
+- Pandas and NumPy
+- TensorFlow and Keras
+- scikit-learn (train/test split)
+- Git and GitHub
 
-## Estrutura do repositório
+## Repository structure
 
 ```text
 .
-├── Two_Tower.ipynb
 ├── README.md
-└── requirements.txt
+├── README.pt-BR.md
+└── UNDB/projetos_pos_ia/
+    ├── content/
+    │   └── Dataset_avaliacao.csv
+    └── modelo-recomendacao-two-towers/
+        ├── modelo-recomendacao-two-towers.py
+        └── requirements.txt
 ```
 
-> O arquivo `requirements.txt` é opcional. Caso ele ainda não exista, veja a seção de instalação abaixo.
+## Running locally
 
-## Notebook principal
-
-A implementação principal está disponível no arquivo:
-
-```text
-Two_Tower.ipynb
-```
-
-O notebook contém etapas de exploração, preparação de dados, criação do modelo, treinamento e análise do protótipo de recomendação.
-
-## Como executar localmente
-
-### Pré-requisitos
-
-- Python 3.10 ou superior
-- Jupyter Notebook ou JupyterLab
-- Git
-
-### 1. Clone o repositório
-
-> Ajuste a URL se o repositório for renomeado.
+You need Git and a Python version supported by TensorFlow.
 
 ```bash
-git clone [https://github.com/diegovitor90/SQL.git](https://github.com/diegovitor90/SQL.git)
-cd SQL
-```
-
-### 2. Crie um ambiente virtual
-
-```bash
+git clone https://github.com/diegovitor90/modelo-recomendacao-two-towers.git
+cd modelo-recomendacao-two-towers
 python -m venv venv
 ```
 
-### 3. Ative o ambiente virtual
-
-#### Windows
-
-```powershell
-venv\Scripts\activate
-```
-
-#### Linux ou macOS
+Activate the environment with `venv\Scripts\activate` on Windows or `source venv/bin/activate` on Linux and macOS. Then:
 
 ```bash
-source venv/bin/activate
+cd UNDB/projetos_pos_ia/modelo-recomendacao-two-towers
+pip install -r requirements.txt scikit-learn
+python modelo-recomendacao-two-towers.py
 ```
 
-### 4. Instale as dependências
+The script trains the model and prints example predictions for the test rows.
 
-Se houver um arquivo `requirements.txt`:
+## What I practised
 
-```bash
-pip install -r requirements.txt
-```
+- Handling and preparing data with Pandas and NumPy
+- Creating and using embeddings
+- Building neural networks with TensorFlow/Keras
+- The Two-Tower architecture for recommendation systems
+- Predicting interactions between users and items
 
-Caso ainda não exista:
+## Current limitations
 
-```bash
-pip install pandas numpy tensorflow jupyter
-```
+Before using a similar solution in production, it would be necessary to add or validate:
 
-### 5. Execute o Jupyter Notebook
+- A larger, documented dataset
+- Separate training, validation and test sets
+- Suitable evaluation metrics
+- A strategy for sampling negative interactions
+- Hyperparameter tuning
+- Comparison with reference recommendation models
+- A retrieval and ranking pipeline
+- An API or batch service to deliver recommendations
+- Monitoring of quality, data drift and model drift
+- Privacy, security and bias checks
 
-```bash
-jupyter notebook
-```
+## Next improvements
 
-Depois, abra o arquivo:
+- Pin dependency versions in `requirements.txt`
+- Document the origin, structure and preparation of the dataset
+- Record training, validation and test metrics
+- Compare the model with baselines
+- Export and reuse trained embeddings
+- Build a simple API and a web demo
 
-```text
-Two_Tower.ipynb
-```
-
-## Competências desenvolvidas
-
-Neste projeto, pratiquei:
-
-- Manipulação e preparação de dados com Pandas e NumPy
-- Organização de dados para problemas de Machine Learning
-- Criação e uso de embeddings
-- Desenvolvimento de redes neurais com TensorFlow/Keras
-- Arquitetura Two-Tower para sistemas de recomendação
-- Predição de interações entre usuários e itens
-- Experimentação e documentação técnica com Jupyter Notebook
-- Uso de Git e GitHub para versionamento de projetos
-
-## Limitações atuais
-
-Este projeto é um protótipo acadêmico voltado ao estudo e à experimentação da arquitetura Two-Tower.
-
-Antes de utilizar uma solução semelhante em produção, seria necessário implementar ou validar:
-
-- Pipeline de dados documentado e reproduzível
-- Separação dos dados em treino, validação e teste
-- Métricas de avaliação adequadas
-- Estratégia de amostragem de interações negativas
-- Ajuste de hiperparâmetros
-- Comparação com modelos de recomendação de referência
-- Pipeline de recuperação e ranqueamento de itens
-- API ou serviço em lote para disponibilização de recomendações
-- Monitoramento de qualidade, drift de dados e drift de modelo
-- Aspectos de privacidade, segurança e vieses do modelo
-
-## Próximas melhorias
-
-- Criar um arquivo `requirements.txt` com versões fixas das dependências
-- Documentar a origem, estrutura e preparação do conjunto de dados
-- Adicionar análise exploratória dos dados
-- Registrar métricas de treinamento, validação e teste
-- Comparar o Two-Tower com modelos de baseline
-- Implementar amostragem negativa
-- Exportar e reutilizar embeddings treinados
-- Criar uma API simples para recomendações
-- Desenvolver uma interface web para demonstração do modelo
-
-## Autor
+## Author
 
 **Diego Vitor Lopes Gonçalves Souza**
 
-- Estudante de Engenharia de Software — UNDB
-- Especialização em Inteligência Artificial — UNDB
+- Software Engineering student, UNDB
+- Specialisation in Artificial Intelligence, UNDB
 - GitHub: [diegovitor90](https://github.com/diegovitor90)
